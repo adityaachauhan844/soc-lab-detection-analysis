@@ -10,8 +10,8 @@ The lab simulates real-world cyber attacks and focuses on detecting and analyzin
 ## 🧠 Architecture
 
 Attacker → Kali Linux  
-Victim → Windows Machine  
-SIEM → Wazuh Server  
+Monitored endpoint → Windows 10 22H2 (build 19045 family)  
+SIEM → Wazuh 4.14.5 on Amazon Linux 2023.11.20260413  
 
 ---
 
@@ -86,13 +86,13 @@ SIEM → Wazuh Server
 
 ## 🛡️ System Hardening — Kali Linux
 
-Kali Linux Rolling 2025.4 was hardened to reduce the attack surface.
+Kali Linux Rolling 2025.4 (baseline) was hardened to reduce the attack surface.
 
 | Control | Implementation | Status |
 |---|---|---|
 | Firewall | UFW enabled; default deny incoming, allow outgoing; logging enabled; obsolete TCP 80 rule removed | Verified configuration |
 | Services | ModemManager, Docker service and socket disabled | Verified |
-| Updates | Package upgrade completed (user-reported) | Post-upgrade verification pending |
+| Updates | Package metadata refreshed; full upgrade cancelled due to prolonged downloads | Incomplete; package integrity unverified |
 | Privileges | Sudo authentication timeout set to zero | Verified |
 | File permissions | Interactive Zsh umask changed from 002 to 077 | Verified |
 
