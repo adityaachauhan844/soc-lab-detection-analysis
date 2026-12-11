@@ -84,6 +84,36 @@ SIEM → Wazuh Server
 
 ---
 
+## 🛡️ System Hardening — Kali Linux
+
+Kali Linux Rolling 2025.4 was hardened to reduce the attack surface.
+
+| Control | Implementation | Status |
+|---|---|---|
+| Firewall | UFW enabled; default deny incoming, allow outgoing; logging enabled; obsolete TCP 80 rule removed | Verified configuration |
+| Services | ModemManager, Docker service and socket disabled | Verified |
+| Updates | Package upgrade initiated | Completion pending verification |
+| Privileges | Sudo authentication timeout set to zero | Verified |
+| File permissions | Interactive Zsh umask changed from 002 to 077 | Verified |
+
+## Configuration Validation
+
+| Test | Observed result |
+|---|---|
+| UFW status and outbound HTTPS | Active; HTTPS returned HTTP 200 |
+| Service status | ModemManager, Docker service and socket inactive and disabled |
+| Sudo policy | visudo configuration check passed; successive commands requested authentication |
+| New file permissions | 664 before, 600 after |
+| New directory permissions | 775 before, 700 after |
+
+The inbound firewall connection test was skipped; inbound blocking was not independently demonstrated.
+
+## Recovery Method
+
+A pre-hardening VirtualBox snapshot named `Kali_Pre_Hardening` was reported created. Screenshot verification is pending. Restoration was not performed to preserve the hardening changes. A snapshot is not an independent backup.
+
+---
+
 ## 📌 Conclusion
 
-This project demonstrates practical SOC analyst skills by simulating attacks, detecting threats, and analyzing logs in a controlled lab environment.
+This project demonstrates practical SOC monitoring, threat detection, Linux system hardening, configuration validation and recovery planning in a controlled lab environment.
