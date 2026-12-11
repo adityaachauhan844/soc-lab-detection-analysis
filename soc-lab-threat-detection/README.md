@@ -92,7 +92,7 @@ Kali Linux Rolling 2025.4 was hardened to reduce the attack surface.
 |---|---|---|
 | Firewall | UFW enabled; default deny incoming, allow outgoing; logging enabled; obsolete TCP 80 rule removed | Verified configuration |
 | Services | ModemManager, Docker service and socket disabled | Verified |
-| Updates | Package upgrade initiated | Completion pending verification |
+| Updates | Package upgrade completed (user-reported) | Post-upgrade verification pending |
 | Privileges | Sudo authentication timeout set to zero | Verified |
 | File permissions | Interactive Zsh umask changed from 002 to 077 | Verified |
 
@@ -110,10 +110,17 @@ The inbound firewall connection test was skipped; inbound blocking was not indep
 
 ## Recovery Method
 
-A pre-hardening VirtualBox snapshot named `Kali_Pre_Hardening` was reported created. Screenshot verification is pending. Restoration was not performed to preserve the hardening changes. A snapshot is not an independent backup.
+A VirtualBox snapshot named `Kali snapshot` was verified in a screenshot dated 11 December 2026, 1:14 AM. Its timing relative to all hardening changes is not independently established. Restoration was not performed to preserve the hardening changes. A snapshot is not an independent backup.
 
 ---
 
 ## 📌 Conclusion
 
 This project demonstrates practical SOC monitoring, threat detection, Linux system hardening, configuration validation and recovery planning in a controlled lab environment.
+
+## Project Deliverables
+
+- [System hardening documentation](system-hardening/README.md)
+- [Screenshot evidence index](system-hardening/screenshots/README.md)
+- [Project report folder](project-report/)
+- [Configuration change log](written-assignments/configuration-change-log.md)
